@@ -28,10 +28,27 @@ public class LifeExpectancy extends PApplet{
 		
 		countries = GeoJSONReader.loadData(this, countriesFile);
 		countryMarkers = MapUtils.createSimpleMarkers(countries);
+		System.out.println(countryMarkers.size());
+	map.addMarkers(countryMarkers);
+	shadeCountries();
+		
 		
 	}
 	public void draw() {
 		map.draw();
+	}
+	private void shadeCountries() {
+		
+		for(Marker marker:countryMarkers) {
+			String countryId = marker.getId();
+			if(lifeExpByCountry.containsKey(countryId)) {
+				float lifeExp = lifeExpByCountry.get(countryId);
+				int colorLevel = (int) map(lifeExp, 40,90,10,255);
+				marker.setColor(color(255-colorLevel,100,colorLevel));
+			}else {
+				marker.setColor(color(150,150,150));
+			}
+		}
 	}
 	private Map<String, Float> loadLifeExpectancyFromCSV(String filePath){
 		Map<String,Float> lifeExpMap=new HashMap<String, Float>();
