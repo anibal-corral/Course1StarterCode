@@ -51,9 +51,10 @@ public class EarthquakeCityMap extends PApplet {
 	private UnfoldingMap map;
 
 	// feed with magnitude 2.5+ Earthquakes
-	private String earthquakesURL = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_week.atom";
+//	private String earthquakesURL = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_week.atom";
 //	private String earthquakesURL = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.atom";
 //	private String earthquakesURL = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_hour.atom";
+	private String earthquakesURL = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_month.atom";
 //	"https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_hour.atom"	
 
 	public void setup() {
@@ -109,7 +110,7 @@ public class EarthquakeCityMap extends PApplet {
 		// System.out.println(feature.getProperties());
 
 		// Create a new SimplePointMarker at the location given by the PointFeature
-		SimplePointMarker marker = new SimplePointMarker(feature.getLocation());
+		SimplePointMarker marker = new SimplePointMarker(feature.getLocation(), feature.getProperties());
 
 		Object magObj = feature.getProperty("magnitude");
 		float mag = Float.parseFloat(magObj.toString());
@@ -139,7 +140,8 @@ public class EarthquakeCityMap extends PApplet {
 	}
 
 	public void draw() {
-		background(10);
+//		background(10);
+		background(GRAY);
 		map.draw();
 		addKey();
 	}
