@@ -51,10 +51,10 @@ public class EarthquakeCityMap extends PApplet {
 	private UnfoldingMap map;
 
 	// feed with magnitude 2.5+ Earthquakes
-//	private String earthquakesURL = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_week.atom";
+	private String earthquakesURL = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_week.atom";
 //	private String earthquakesURL = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.atom";
 //	private String earthquakesURL = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_hour.atom";
-	private String earthquakesURL = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_month.atom";
+//	private String earthquakesURL = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_month.atom";
 //	"https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_hour.atom"	
 
 	public void setup() {
@@ -86,6 +86,7 @@ public class EarthquakeCityMap extends PApplet {
 		// earthquakes. Then add each new SimplePointMarker to the
 		// List markers (so that it will be added to the map in the line below)
 		for (PointFeature pf : earthquakes) {
+			
 			markers.add(createMarker(pf));
 		}
 
@@ -119,6 +120,7 @@ public class EarthquakeCityMap extends PApplet {
 		// an int that represents the color yellow.
 		int yellow = color(255, 255, 0);
 		int red = color(255, 0, 0);
+		int blue = color(0, 0, 255);
 
 		// TODO (Step 4): Add code below to style the marker's size and color
 		// according to the magnitude of the earthquake.
@@ -127,13 +129,23 @@ public class EarthquakeCityMap extends PApplet {
 		// Rather than comparing the magnitude to a number directly, compare
 		// the magnitude to these variables (and change their value in the code
 		// above if you want to change what you mean by "moderate" and "light")
-		if (mag > THRESHOLD_LIGHT) {
-//	    	System.out.println("is "+red);
-			marker.setColor(red);
-		} else {
-//	    	System.out.println("is "+yellow);
+		
+		/* 
+		 * Minor earthquakes (less than magnitude 4.0) will have blue markers and be small.
+		 * Light earthquakes (between 4.0-4.9) will have yellow markers and be medium size. 
+		 *  Moderate and higher earthquakes (5.0 and over) will have red markers and be largest.
+		*/
+		if(mag<THRESHOLD_LIGHT) {
+			marker.setColor(blue);
+			marker.setRadius(10f);
+		} else if(mag > THRESHOLD_LIGHT && mag < THRESHOLD_MODERATE) {
 			marker.setColor(yellow);
+			marker.setRadius(15f);
+		} else if(mag >= THRESHOLD_MODERATE) {
+			marker.setColor(red);
+			marker.setRadius(20f);
 		}
+		
 
 		// Finally return the marker
 		return marker;
